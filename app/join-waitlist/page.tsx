@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowLeft, CheckCircle2, Heart, UtensilsCrossed } from "lucide-react"
 import WaitListForm from "@/components/sections/WaitList/Form/WaitListForm"
+import WaitListSection from "@/components/sections/WaitList/WaitListSection"
 
 const benefits = [
   "Discover home chefs near you",
@@ -73,12 +74,7 @@ export default function JoinWaitListPage() {
               </p>
             </div>
 
-            <WaitListForm />
-
-            <p className="mt-6 text-center text-xs leading-5 text-muted-foreground">
-              By joining, you agree to receive updates about GharKa. We
-              won&apos;t sell your contact information.
-            </p>
+            <WaitListSection />
           </div>
         </div>
       </div>
