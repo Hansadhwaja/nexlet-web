@@ -1,5 +1,5 @@
 export const API_ENDPOINTS = {
   waitList: {
-    join: "/api/v1/waitList",
+    join: "/waitList",
   },
 } as const
