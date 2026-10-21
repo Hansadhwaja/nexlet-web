@@ -27,6 +27,10 @@ export const waitListSchema = z.object({
     error: "Please select your food preference",
   }),
 
+  mealPreference: z.enum(["lunch", "dinner", "both"], {
+    error: "Please select your meal preference",
+  }),
+
   planInterests: z
     .array(z.enum(["one-day", "weekly", "monthly"]))
     .min(1, "Select at least one meal plan"),

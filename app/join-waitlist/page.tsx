@@ -1,82 +1,70 @@
-import Link from "next/link"
-import { ArrowLeft, CheckCircle2, Heart, UtensilsCrossed } from "lucide-react"
-import WaitListForm from "@/components/sections/WaitList/Form/WaitListForm"
+import { CheckCircle2, Heart, UtensilsCrossed } from "lucide-react"
+
 import WaitListSection from "@/components/sections/WaitList/WaitListSection"
 
 const benefits = [
-  "Discover home chefs near you",
-  "Explore trial meals and meal plans",
-  "Be among the first to hear about launch",
+  "Find home chefs and homemade meals in your neighbourhood",
+  "Explore flexible meal plans that fit your routine",
+  "Get early access and updates before launch",
 ]
 
 export default function JoinWaitListPage() {
   return (
-    <main className="min-h-[80vh] bg-background">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-10 lg:py-20">
-        {/* Left: Introduction */}
-        <div className="flex flex-col justify-center">
-          <Link
-            href="/"
-            className="mb-10 inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" />
-            Back to home
-          </Link>
-
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-            <UtensilsCrossed className="size-7" />
+    <main className="relative min-h-screen overflow-hidden bg-background">
+      <div className="max-container relative grid grid-cols-1 gap-10 py-10 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-16">
+        {/* Introduction */}
+        <section className="flex flex-col justify-center">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary">
+            <span className="size-2 animate-pulse rounded-full bg-primary" />
+            Coming soon to your neighbourhood
           </div>
 
-          <p className="mt-7 text-sm font-semibold tracking-[0.16em] text-primary uppercase">
-            Be part of something homemade
+          <p className="mt-6 text-xs font-semibold tracking-[0.18em] text-primary uppercase sm:text-sm">
+            Homemade food, made accessible
           </p>
 
-          <h1 className="mt-4 max-w-xl font-heading text-4xl leading-tight font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            Your everyday meals,
-            <span className="block text-primary">closer to home.</span>
+          <h1 className="mt-3 max-w-xl font-heading text-4xl leading-tight font-semibold tracking-tight sm:text-5xl xl:text-6xl">
+            Good food.
+            <span className="block text-primary">Closer to home.</span>
           </h1>
 
-          <p className="mt-5 max-w-lg text-base leading-8 text-muted-foreground sm:text-lg">
-            We&apos;re building GharKa to connect you with local home chefs and
-            comforting everyday meals. Join the waitlist and help shape what
-            comes next.
+          <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+            Discover the comfort of homemade meals with GharKa. Connect with
+            local home chefs, find meals that fit your lifestyle, and make
+            everyday eating feel more like home.
           </p>
 
           <div className="mt-8 space-y-4">
             {benefits.map((benefit) => (
-              <div key={benefit} className="flex items-center gap-3">
-                <CheckCircle2 className="size-5 shrink-0 text-primary" />
-                <span className="text-sm text-foreground sm:text-base">
+              <div key={benefit} className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" />
+                <span className="text-sm leading-6 text-foreground sm:text-base">
                   {benefit}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 flex items-center gap-3 border-t border-border pt-6">
-            <Heart className="size-5 text-accent" />
-            <p className="text-sm text-muted-foreground">
-              Good food should feel a little like home.
-            </p>
-          </div>
-        </div>
-
-        {/* Right: Waitlist form placeholder */}
-        <div className="flex items-center">
-          <div className="w-full rounded-[2rem] border border-border/70 bg-card p-6 shadow-sm sm:p-9 lg:p-10">
-            <div className="mb-8">
-              <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
-                Get early access
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Tell us a little about yourself. We&apos;ll keep you updated as
-                GharKa takes shape.
+          <div className="mt-9 flex items-start gap-3 border-t border-border/70 pt-5">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+              <Heart className="size-4 text-primary" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold">
+                A little more home in every meal.
+              </p>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                Join the community and be part of the GharKa journey from day
+                one.
               </p>
             </div>
-
-            <WaitListSection />
           </div>
-        </div>
+        </section>
+
+        {/* Waitlist form */}
+        <section className="w-full">
+          <WaitListSection />
+        </section>
       </div>
     </main>
   )
