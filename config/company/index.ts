@@ -36,8 +36,8 @@ export const companyConfig = {
 
   // Brand assets
   branding: {
-    logo: "/logo.svg",
-    logoDark: "/logo-dark.svg",
+    logo: "/logo.png",
+    logoDark: "/logo-dark.png",
     favicon: "/favicon.ico",
     ogImage: "/images/dailydabba-og.png",
   },
