@@ -1,32 +1,59 @@
-import { Geist, Geist_Mono, Inter, IBM_Plex_Sans } from "next/font/google"
+import type { Metadata } from "next"
+import { Geist_Mono, Inter, IBM_Plex_Sans } from "next/font/google"
+import { Toaster } from "sonner"
 
 import "./globals.css"
+
+import Footer from "@/components/layout/Footer"
+import Navbar from "@/components/layout/Navbar"
 import { ThemeProvider } from "@/components/theme-provider"
+import { companyConfig } from "@/config/company"
 import { cn } from "@/lib/utils"
-import { Metadata } from "next"
-import Navbar from "@/components/layout/navbar"
-import Footer from "@/components/layout/footer"
-import { Toaster } from "sonner"
 
 const ibmPlexSansHeading = IBM_Plex_Sans({
   subsets: ["latin"],
   variable: "--font-heading",
+  display: "swap",
 })
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(companyConfig.app.url),
+
   title: {
-    default: "GharKa — Homemade Meals, Made for You",
-    template: "%s | GharKa",
+    default: companyConfig.seo.title,
+    template: companyConfig.seo.titleTemplate,
   },
-  description:
-    "Discover home chefs and enjoy fresh, home-style meals with flexible meal plans.",
+
+  description: companyConfig.seo.description,
+  keywords: [...companyConfig.seo.keywords],
+
+  applicationName: companyConfig.app.name,
+
+  openGraph: {
+    siteName: companyConfig.company.name,
+    title: companyConfig.seo.title,
+    description: companyConfig.seo.description,
+    url: companyConfig.app.url,
+    locale: companyConfig.seo.locale,
+    type: "website",
+    images: [companyConfig.branding.ogImage],
+  },
+
+  icons: {
+    icon: companyConfig.branding.favicon,
+  },
 }
 
 export default function RootLayout({
@@ -36,7 +63,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang={companyConfig.app.defaultLocale}
       suppressHydrationWarning
       className={cn(
         "antialiased",
@@ -52,6 +79,7 @@ export default function RootLayout({
           <main className="min-h-screen">{children}</main>
           <Footer />
         </ThemeProvider>
+
         <Toaster position="top-right" richColors />
       </body>
     </html>

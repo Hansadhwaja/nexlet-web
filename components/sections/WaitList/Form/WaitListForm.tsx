@@ -14,14 +14,14 @@ import {
 import { FormField } from "@/components/common/Form/FormField"
 import SingleSelectCheckboxGroup from "@/components/common/Form/SingleSelectCheckboxGroup"
 import MultipleSelectCheckboxGroup from "@/components/common/Form/MultipleSelectCheckboxGroup"
+import { IconInput } from "@/components/common/Input/IconInput"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { companyConfig } from "@/config/company"
 
 import {
   waitListSchema,
   type WaitListFormValues,
 } from "@/lib/validations/waitList.schema"
-import { IconInput } from "@/components/common/Input/IconInput"
 
 const foodPreferenceOptions = [
   { label: "Vegetarian", value: "vegetarian" },
@@ -41,13 +41,13 @@ const planOptions = [
   { label: "Monthly", description: "Everyday routine", value: "monthly" },
 ] as const
 
-const inputClassName =
-  "h-11 rounded-xl border-border/70 bg-background shadow-sm transition-all placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-primary/20"
-
 export interface WaitListFormProps {
   onSubmit: (values: WaitListFormValues) => Promise<void>
   isSubmitting: boolean
 }
+
+const inputClassName =
+  "h-11 rounded-xl border-border/70 bg-background shadow-sm transition-all placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-primary/20"
 
 export default function WaitListForm({
   onSubmit,
@@ -88,6 +88,7 @@ export default function WaitListForm({
             />
           )}
         />
+
         <FormField
           control={form.control}
           name="phone"
@@ -208,7 +209,8 @@ export default function WaitListForm({
         </Button>
 
         <p className="mt-3 text-center text-xs text-muted-foreground">
-          Your details help us share relevant GharKa updates.
+          Your details help us share relevant {companyConfig.company.name}{" "}
+          updates.
         </p>
       </div>
     </form>

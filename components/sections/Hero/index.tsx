@@ -3,16 +3,19 @@ import Link from "next/link"
 import { ArrowDown, ArrowRight, ArrowUpRight, Check } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { companyConfig } from "@/config/company"
 
 export default function HeroSection() {
+  const { company, routes } = companyConfig
+
   return (
     <section className="relative overflow-hidden bg-background">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[680px] lg:grid-cols-[1fr_0.92fr] lg:gap-16 lg:px-10">
         {/* Hero content */}
         <div className="relative z-10 max-w-2xl">
           <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-primary/15 bg-primary/5 px-4 py-2 text-sm font-medium text-primary">
-            <span className="size-2 rounded-full bg-accent" />A little taste of
-            home, every day
+            <span className="size-2 rounded-full bg-accent" />
+            Homemade goodness, every day
           </div>
 
           <h1 className="font-heading text-5xl leading-[1.08] font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
@@ -29,7 +32,7 @@ export default function HeroSection() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button
               nativeButton={false}
-              render={<Link href="/chefs" />}
+              render={<Link href={routes.chefs} />}
               size="lg"
               className="h-12 rounded-full px-6"
             >
@@ -39,7 +42,7 @@ export default function HeroSection() {
 
             <Button
               nativeButton={false}
-              render={<Link href="/join-waitlist" />}
+              render={<Link href={routes.joinWaitlist} />}
               size="lg"
               variant="outline"
               className="h-12 rounded-full px-6"
@@ -54,6 +57,7 @@ export default function HeroSection() {
               <Check className="size-4 text-primary" />
               Made by home chefs
             </span>
+
             <span className="flex items-center gap-2">
               <Check className="size-4 text-primary" />
               Flexible meal plans
@@ -64,7 +68,7 @@ export default function HeroSection() {
             href="#how-it-works"
             className="mt-12 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            Get to know GharKa
+            Discover {company.name}
             <ArrowDown className="size-4" />
           </Link>
         </div>
@@ -90,6 +94,7 @@ export default function HeroSection() {
                 <p className="text-xs font-medium tracking-[0.18em] text-white/75 uppercase">
                   From local kitchens
                 </p>
+
                 <h2 className="mt-2 max-w-xs font-heading text-2xl leading-tight font-semibold sm:text-3xl">
                   Made with care.
                   <br />
@@ -103,6 +108,7 @@ export default function HeroSection() {
             <p className="text-xs text-muted-foreground">
               Every meal has a story
             </p>
+
             <p className="mt-1 font-heading text-sm font-semibold text-foreground">
               Real food, real homes.
             </p>

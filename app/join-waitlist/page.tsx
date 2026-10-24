@@ -1,6 +1,7 @@
-import { CheckCircle2, Heart, UtensilsCrossed } from "lucide-react"
+import { CheckCircle2, Heart } from "lucide-react"
 
 import WaitListSection from "@/components/sections/WaitList/WaitListSection"
+import { companyConfig } from "@/config/company"
 
 const benefits = [
   "Find home chefs and homemade meals in your neighbourhood",
@@ -9,6 +10,8 @@ const benefits = [
 ]
 
 export default function JoinWaitListPage() {
+  const { company } = companyConfig
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-background">
       <div className="max-container relative grid grid-cols-1 gap-10 py-10 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-16">
@@ -29,8 +32,8 @@ export default function JoinWaitListPage() {
           </h1>
 
           <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            Discover the comfort of homemade meals with GharKa. Connect with
-            local home chefs, find meals that fit your lifestyle, and make
+            Discover the comfort of homemade meals with {company.name}. Connect
+            with local home chefs, find meals that fit your lifestyle, and make
             everyday eating feel more like home.
           </p>
 
@@ -49,13 +52,14 @@ export default function JoinWaitListPage() {
             <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
               <Heart className="size-4 text-primary" />
             </span>
+
             <div>
               <p className="text-sm font-semibold">
                 A little more home in every meal.
               </p>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                Join the community and be part of the GharKa journey from day
-                one.
+                Join the community and be part of the {company.name} journey
+                from day one.
               </p>
             </div>
           </div>
