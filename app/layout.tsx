@@ -38,16 +38,29 @@ export const metadata: Metadata = {
 
   description: companyConfig.seo.description,
   keywords: [...companyConfig.seo.keywords],
-
   applicationName: companyConfig.app.name,
 
   openGraph: {
     siteName: companyConfig.company.name,
     title: companyConfig.seo.title,
-    description: companyConfig.seo.description,
+    description: companyConfig.seo.socialDescription,
     url: companyConfig.app.url,
     locale: companyConfig.seo.locale,
     type: "website",
+    images: [
+      {
+        url: companyConfig.branding.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${companyConfig.company.name} | ${companyConfig.company.tagline}`,
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: companyConfig.seo.title,
+    description: companyConfig.seo.socialDescription,
     images: [companyConfig.branding.ogImage],
   },
 

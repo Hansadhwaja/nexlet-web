@@ -1,7 +1,44 @@
+import type { Metadata } from "next"
 import { CheckCircle2, Heart } from "lucide-react"
 
 import WaitListSection from "@/components/sections/WaitList/WaitListSection"
 import { companyConfig } from "@/config/company"
+
+export const metadata: Metadata = {
+  title: "Join the Waitlist",
+  description:
+    "Join the DailyDabba waitlist to discover local home chefs, explore flexible homemade meal plans, and get early access before launch.",
+
+  alternates: {
+    canonical: companyConfig.routes.joinWaitlist,
+  },
+
+  openGraph: {
+    title: `Join the Waitlist | ${companyConfig.company.name}`,
+    description:
+      "Be among the first to discover local home chefs and enjoy fresh, homemade meals with DailyDabba.",
+    url: companyConfig.routes.joinWaitlist,
+    siteName: companyConfig.company.name,
+    locale: companyConfig.seo.locale,
+    type: "website",
+    images: [
+      {
+        url: companyConfig.branding.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${companyConfig.company.name} — ${companyConfig.company.tagline}`,
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: `Join the Waitlist | ${companyConfig.company.name}`,
+    description:
+      "Get early access to DailyDabba and discover homemade meals from local home chefs.",
+    images: [companyConfig.branding.ogImage],
+  },
+}
 
 const benefits = [
   "Find home chefs and homemade meals in your neighbourhood",

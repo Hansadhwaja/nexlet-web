@@ -14,7 +14,7 @@ export const companyConfig = {
   // Application
   app: {
     name: "DailyDabba",
-    url: process.env.NEXT_PUBLIC_APP_URL || "https://dailydabba.example.com",
+    url: process.env.NEXT_PUBLIC_APP_URL || "https://dailydabbadev.vercel.com",
     launchStatus: "coming-soon" as "coming-soon" | "live",
     defaultLocale: "en",
     supportedLocales: ["en", "ar"],
@@ -66,8 +66,13 @@ export const companyConfig = {
   seo: {
     title: "DailyDabba | Homemade Food, Closer to Home",
     titleTemplate: "%s | DailyDabba",
+
     description:
       "Discover local home chefs and enjoy fresh, homemade meals with DailyDabba. Join our waitlist to be among the first to experience homemade food, closer to home.",
+
+    socialDescription:
+      "Discover local home chefs and enjoy fresh, homemade meals with DailyDabba.",
+
     keywords: [
       "DailyDabba",
       "homemade food",
@@ -77,6 +82,7 @@ export const companyConfig = {
       "Indian food",
       "food delivery",
     ],
+
     locale: "en_IN",
     language: "en",
   },
