@@ -1,8 +1,9 @@
+
 import Link from "next/link"
 import { ArrowUpRight, Heart } from "lucide-react"
+
 import { companyConfig } from "@/config/company"
 import { footerLinks } from "@/constants/Footer"
-import BrandLogo from "@/components/common/Logo/BrandLogo"
 import AnimatedBrandLogo from "@/components/common/Logo/AnimatedBrandLogo"
 
 export default function Footer() {
@@ -16,9 +17,12 @@ export default function Footer() {
       : `${copyright.startYear}-${currentYear}`
 
   return (
-    <footer className="border-t border-border bg-secondary/50">
-      <div className="max-container">
-        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10 lg:py-16">
+    <footer className="relative overflow-hidden border-t border-border/60 bg-muted/30">
+      {/* Background accent */}
+      <div className="pointer-events-none absolute -right-40 top-0 size-96 rounded-full bg-primary/[0.04] blur-3xl" />
+
+      <div className="max-container relative">
+        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10 lg:py-16">
           {/* Brand */}
           <div className="max-w-sm">
             <AnimatedBrandLogo />
@@ -28,24 +32,26 @@ export default function Footer() {
             </p>
 
             <Link
-              href={routes.joinWaitlist}
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+              href={routes.signup}
+              className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
             >
-              Be part of our journey
-              <ArrowUpRight className="size-4" />
+              Be part of NexLet
+              <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>
 
           {/* Explore */}
           <div>
-            <h2 className="font-heading text-sm font-semibold">Explore</h2>
+            <h2 className="text-sm font-semibold tracking-tight">
+              Explore
+            </h2>
 
             <ul className="mt-5 space-y-3.5">
               {footerLinks.explore.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex text-sm text-muted-foreground transition-all duration-200 hover:translate-x-1 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -56,14 +62,16 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h2 className="font-heading text-sm font-semibold">Company</h2>
+            <h2 className="text-sm font-semibold tracking-tight">
+              Company
+            </h2>
 
             <ul className="mt-5 space-y-3.5">
               {footerLinks.company.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex text-sm text-muted-foreground transition-all duration-200 hover:translate-x-1 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -74,14 +82,16 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <h2 className="font-heading text-sm font-semibold">Legal</h2>
+            <h2 className="text-sm font-semibold tracking-tight">
+              Legal
+            </h2>
 
             <ul className="mt-5 space-y-3.5">
               {footerLinks.legal.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex text-sm text-muted-foreground transition-all duration-200 hover:translate-x-1 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -92,15 +102,15 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-4 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-border/70 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:text-sm">
           <p>
             © {copyrightYear} {copyright.holder}. {copyright.text}
           </p>
 
           <p className="flex items-center gap-1.5">
             Made with
-            <Heart className="size-3.5 fill-accent text-accent" />
-            for the love of home-cooked food.
+            <Heart className="size-3.5 fill-rose-500 text-rose-500" />
+            for curious minds.
           </p>
         </div>
       </div>

@@ -3,23 +3,23 @@ import { companyConfig } from "@/config/company"
 export const footerLinks = {
   explore: [
     {
-      label: "Explore home chefs",
-      href: companyConfig.routes.chefs,
+      label: "Explore circles",
+      href: companyConfig.routes.explore,
     },
     {
       label: "How it works",
       href: `${companyConfig.routes.home}#how-it-works`,
     },
     {
-      label: "Join the waitlist",
-      href: companyConfig.routes.joinWaitlist,
+      label: "Get started",
+      href: companyConfig.routes.signup,
     },
   ],
 
   company: [
     {
-      label: "Our story",
-      href: `${companyConfig.routes.home}#our-story`,
+      label: "About NextLet",
+      href: `${companyConfig.routes.home}#about`,
     },
     {
       label: "Contact us",

@@ -1,16 +1,14 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Inter, IBM_Plex_Sans } from "next/font/google"
+import { Geist_Mono, Inter, Figtree } from "next/font/google"
 import { Toaster } from "sonner"
 
 import "./globals.css"
 
-import Footer from "@/components/layout/Footer"
-import Navbar from "@/components/layout/Navbar"
 import { ThemeProvider } from "@/components/theme-provider"
 import { companyConfig } from "@/config/company"
 import { cn } from "@/lib/utils"
 
-const ibmPlexSansHeading = IBM_Plex_Sans({
+const figtreeHeading = Figtree({
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
@@ -76,22 +74,18 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang={companyConfig.app.defaultLocale}
+      lang="en"
       suppressHydrationWarning
       className={cn(
         "antialiased",
         fontMono.variable,
-        "font-sans",
         inter.variable,
-        ibmPlexSansHeading.variable
+        figtreeHeading.variable,
+        "font-sans"
       )}
     >
       <body>
-        <ThemeProvider>
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
 
         <Toaster position="top-right" richColors />
       </body>

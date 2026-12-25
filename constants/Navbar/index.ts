@@ -1,13 +1,16 @@
 import { companyConfig } from "@/config/company"
 
 export const navLinks = [
-  { label: "Explore meals", href: companyConfig.routes.chefs },
+  {
+    label: "Explore circles",
+    href: companyConfig.routes.explore,
+  },
   {
     label: "How it works",
     href: `${companyConfig.routes.home}#how-it-works`,
   },
   {
-    label: "Our story",
-    href: `${companyConfig.routes.home}#our-story`,
+    label: "About NextLet",
+    href: `${companyConfig.routes.home}#about`,
   },
 ]

@@ -1,141 +1,157 @@
+
 .animated-brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  flex-shrink: 0;
-  color: var(--primary);
+  gap: 10px;
+  width: fit-content;
+  color: inherit;
   text-decoration: none;
+  transition:
+    transform 250ms ease,
+    opacity 250ms ease;
+}
+
+.animated-brand-logo:hover {
+  transform: translateY(-2px);
 }
 
 .animated-brand-logo__icon {
-  width: 2.5rem;
-  height: 2.75rem;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   overflow: visible;
 }
 
+.nexlet-node {
+  fill: #8b5cf6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nexlet-node-float 3s ease-in-out infinite;
+}
+
+.nexlet-node--right {
+  animation-delay: 0.5s;
+  fill: #6d28d9;
+}
+
+.nexlet-path {
+  fill: none;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: nexlet-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.nexlet-path--left {
+  stroke: #8b5cf6;
+}
+
+.nexlet-path--right {
+  stroke: #6d28d9;
+  animation-delay: 0.15s;
+}
+
+.nexlet-center-node {
+  fill: #a78bfa;
+  opacity: 0;
+  animation: nexlet-center-appear 400ms ease 1s forwards;
+}
+
 .animated-brand-logo__wordmark {
-  font-family: var(--font-heading), sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  animation: nexlet-wordmark-appear 700ms ease both;
+}
+
+.animated-brand-logo__wordmark-main {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1.2px;
   line-height: 1;
+  background: linear-gradient(
+    100deg,
+    #312e81 0%,
+    #6d28d9 48%,
+    #a78bfa 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.animated-brand-logo__dot {
-  color: var(--accent);
-  display: inline-block;
-  transform-origin: center;
-  animation: dailly-accent 3s ease-in-out infinite;
+/* Hover interaction */
+
+.animated-brand-logo:hover .animated-brand-logo__icon {
+  transform: scale(1.06);
+  transition: transform 300ms ease;
 }
 
-/* The tiers gently settle into place on initial render. */
-.tiffin-tier {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tiffin-settle 700ms ease-out both;
+.animated-brand-logo:hover .nexlet-node {
+  animation-duration: 1.5s;
 }
 
-.tiffin-tier--top {
-  animation-delay: 80ms;
-}
+/* Animations */
 
-.tiffin-tier--middle {
-  animation-delay: 160ms;
-}
-
-.tiffin-tier--bottom {
-  animation-delay: 240ms;
-}
-
-.tiffin-handle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: handle-settle 600ms ease-out both;
-}
-
-.tiffin-clasps {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: clasp-appear 800ms ease-out both;
-  animation-delay: 300ms;
-}
-
-/* Restrained hover interaction for desktop navigation. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .animated-brand-logo:hover .animated-brand-logo__icon {
-    animation: tiffin-hover 450ms ease-out;
-  }
-
-  .animated-brand-logo:hover .animated-brand-logo__dot {
-    animation-duration: 700ms;
-  }
-}
-
-@keyframes tiffin-settle {
-  from {
-    opacity: 0;
-    translate: 0 -3px;
-  }
-
+@keyframes nexlet-draw {
   to {
-    opacity: 1;
-    translate: 0 0;
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes handle-settle {
-  from {
-    opacity: 0;
-    translate: 0 -2px;
-  }
-
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-@keyframes clasp-appear {
-  from {
-    opacity: 0.35;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes tiffin-hover {
+@keyframes nexlet-node-float {
   0%,
   100% {
     transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-2px);
+    transform: translateY(-2.5px);
   }
 }
 
-@keyframes dailly-accent {
-  0%,
-  100% {
+@keyframes nexlet-center-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  to {
     opacity: 1;
     transform: scale(1);
   }
+}
 
-  50% {
-    opacity: 0.78;
-    transform: scale(1.12);
+@keyframes nexlet-wordmark-appear {
+  from {
+    opacity: 0;
+    transform: translateX(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
-/* Accessibility: remove motion when requested by the user. */
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
+  .animated-brand-logo,
   .animated-brand-logo *,
-  .animated-brand-logo *::before,
-  .animated-brand-logo *::after {
+  .nexlet-node,
+  .nexlet-path,
+  .nexlet-center-node {
     animation: none !important;
     transition: none !important;
+  }
+
+  .nexlet-path {
+    stroke-dashoffset: 0;
+  }
+
+  .nexlet-center-node {
+    opacity: 1;
   }
 }

@@ -15,21 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { companyConfig } from "@/config/company"
-
-const navLinks = [
-  {
-    label: "Explore meals",
-    href: companyConfig.routes.chefs,
-  },
-  {
-    label: "How it works",
-    href: `${companyConfig.routes.home}#how-it-works`,
-  },
-  {
-    label: "Our story",
-    href: `${companyConfig.routes.home}#our-story`,
-  },
-]
+import { navLinks } from "@/constants/Navbar"
 
 export default function MobileNavbar() {
   const { company, routes } = companyConfig
@@ -41,7 +27,7 @@ export default function MobileNavbar() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="rounded-full md:hidden"
             aria-label="Open navigation menu"
           />
         }
@@ -53,7 +39,7 @@ export default function MobileNavbar() {
         side="top"
         className="max-h-[85dvh] overflow-y-auto rounded-b-3xl px-5 pt-4 pb-8"
       >
-        <SheetHeader className="border-b border-border pb-5 text-left">
+        <SheetHeader className="border-b border-border/60 pb-5 text-left">
           <SheetTitle>
             <AnimatedBrandLogo />
           </SheetTitle>
@@ -83,12 +69,12 @@ export default function MobileNavbar() {
           nativeButton={false}
           render={
             <Link
-              href={routes.joinWaitlist}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              href={routes.signup}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90"
             />
           }
         >
-          Join the waitlist
+          Get Started
           <ArrowRight className="size-4" />
         </SheetClose>
       </SheetContent>

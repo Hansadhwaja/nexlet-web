@@ -1,17 +1,22 @@
-import FeaturedChefs from "@/components/sections/Chefs/FeaturedChefs"
-import HeroSection from "@/components/sections/Hero"
-import HowItWorks from "@/components/sections/HowItWorks"
-import OurStory from "@/components/sections/OurStory"
-import WaitListCTA from "@/components/sections/WaitList/WaitListCTA"
+import AboutSection from "@/components/landing/About/AboutSection"
+import CTASection from "@/components/landing/CTA/CTASection"
+import FeaturesSection from "@/components/landing/Features/FeaturesSection"
+import HeroSection from "@/components/landing/Hero/HeroSection"
+import HowItWorksSection from "@/components/landing/HowItWorks/HowItWorksSection"
+import Footer from "@/components/layout/Footer"
+import Navbar from "@/components/layout/Navbar"
 
-export default function HomePage() {
+export default function LandingPage() {
   return (
-    <>
+    <main className="min-h-screen overflow-hidden bg-background">
+      <Navbar />
+
       <HeroSection />
-      <FeaturedChefs />
-      <HowItWorks />
-      <OurStory />
-      <WaitListCTA />
-    </>
+      <FeaturesSection />
+      <HowItWorksSection />
+      <AboutSection />
+      <CTASection />
+      <Footer />
+    </main>
   )
 }

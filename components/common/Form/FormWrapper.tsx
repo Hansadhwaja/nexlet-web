@@ -5,11 +5,13 @@ import { toast } from "sonner"
 
 interface FormComponentProps<TValues> {
   onSubmit: (values: TValues) => Promise<void>
-  isSubmitting: boolean
+  initialValues?: TValues
+  isLoading: boolean
 }
 
 interface FormWrapperProps<TValues, TResult> {
   FormComponent: ComponentType<FormComponentProps<TValues>>
+  initialValues?: TValues
   onSubmit: (values: TValues) => Promise<TResult>
   successMessage?: string
   errorMessage?: string
@@ -19,20 +21,21 @@ interface FormWrapperProps<TValues, TResult> {
 
 export default function FormWrapper<TValues, TResult>({
   FormComponent,
+  initialValues,
   onSubmit,
   successMessage = "Operation completed successfully.",
   errorMessage = "Something went wrong. Please try again.",
   getSuccessMessage,
   onSuccess,
 }: FormWrapperProps<TValues, TResult>) {
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const submittingRef = useRef(false)
 
   const handleSubmit = async (values: TValues): Promise<void> => {
     if (submittingRef.current) return
 
     submittingRef.current = true
-    setIsSubmitting(true)
+    setIsLoading(true)
 
     try {
       const result = await onSubmit(values)
@@ -46,9 +49,15 @@ export default function FormWrapper<TValues, TResult>({
       )
     } finally {
       submittingRef.current = false
-      setIsSubmitting(false)
+      setIsLoading(false)
     }
   }
 
-  return <FormComponent onSubmit={handleSubmit} isSubmitting={isSubmitting} />
+  return (
+    <FormComponent
+      onSubmit={handleSubmit}
+      initialValues={initialValues}
+      isLoading={isLoading}
+    />
+  )
 }

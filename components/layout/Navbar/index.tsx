@@ -1,5 +1,6 @@
+
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
 import { companyConfig } from "@/config/company"
 import { navLinks } from "@/constants/Navbar"
@@ -10,19 +11,21 @@ export default function Navbar() {
   const { routes } = companyConfig
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
-      <nav className="max-container flex h-18 items-center justify-between gap-6">
-      <AnimatedBrandLogo />
+    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
+      <nav className="max-container flex h-[72px] items-center justify-between gap-6 px-4 sm:px-6">
+        {/* Brand */}
+        <AnimatedBrandLogo />
 
         {/* Desktop navigation */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="group relative rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-primary/[0.05] hover:text-primary"
             >
               {link.label}
+              <span className="absolute bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-primary transition-all duration-300 group-hover:w-4" />
             </Link>
           ))}
         </div>
@@ -31,11 +34,10 @@ export default function Navbar() {
         <div className="hidden md:block">
           <Button
             nativeButton={false}
-            render={<Link href={routes.joinWaitlist} />}
-            className="gap-2 rounded-full px-5"
+            render={<Link href={routes.signup} />}
+            className="h-10 rounded-full px-6 text-sm font-semibold shadow-sm shadow-primary/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/15"
           >
-            Join the waitlist
-            <ArrowRight className="size-4" />
+            Get Started
           </Button>
         </div>
 
